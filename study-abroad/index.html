@@ -1462,6 +1462,7 @@
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       closeGespModal();
+      closeGespMeetModal();
     }
   });
 
@@ -1525,6 +1526,107 @@
 
 
 
+<!-- ==========================================================================
+     Auto-Opening GESP Meet Event Registration Popup
+     ========================================================================== -->
+<div id="gespMeetModal" class="gesp-meet-backdrop" onclick="handleMeetBackdropClick(event)" role="dialog" aria-modal="true" aria-labelledby="gespMeetTitle">
+  <div class="gesp-meet-dialog">
+    <button type="button" class="gesp-meet-close" onclick="closeGespMeetModal()" aria-label="Close GESP Meet popup">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+
+    <!-- Premium Navy & Gold Header Banner -->
+    <div class="gesp-meet-banner">
+      <div class="gesp-meet-pill">
+        <span class="gesp-meet-pulse" aria-hidden="true"></span>
+        <span>Exclusive In-Person Event</span>
+      </div>
+      <h3 id="gespMeetTitle" class="gesp-meet-title">
+        You're Invited to the <span>GESP Meet</span>
+      </h3>
+      <p class="gesp-meet-sub">
+        Meet senior U.S. boarding school &amp; athletic advisors face-to-face in your city. Limited family slots available.
+      </p>
+      <div class="gesp-meet-cities-strip">
+        <span>Delhi</span>
+        <span class="dot">•</span>
+        <span>Bangalore</span>
+        <span class="dot">•</span>
+        <span>Pune</span>
+        <span class="dot">•</span>
+        <span>&amp; More</span>
+      </div>
+    </div>
+
+    <!-- Clean Editorial Form Body -->
+    <div class="gesp-meet-body">
+      <form id="gespMeetForm" onsubmit="handleGespMeetSubmit(event)" class="gesp-meet-form">
+        <!-- Name -->
+        <div class="gesp-form-group">
+          <label for="meetName" class="gesp-form-label">Full Name <span class="text-amber-500">*</span></label>
+          <div class="gesp-input-wrapper">
+            <svg class="gesp-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <input type="text" id="meetName" name="name" required placeholder="e.g. Aarav Verma" class="gesp-form-input">
+          </div>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="gesp-form-group">
+          <label for="meetPhone" class="gesp-form-label">Phone Number <span class="text-amber-500">*</span></label>
+          <div class="gesp-input-wrapper">
+            <svg class="gesp-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <input type="tel" id="meetPhone" name="phone" required placeholder="+91 98765 43210" class="gesp-form-input">
+          </div>
+        </div>
+
+        <!-- City Dropdown -->
+        <div class="gesp-form-group">
+          <label for="meetCitySelect" class="gesp-form-label">Preferred City <span class="text-amber-500">*</span></label>
+          <div class="gesp-input-wrapper">
+            <svg class="gesp-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <select id="meetCitySelect" name="city_select" required onchange="toggleMeetOtherCity(this.value)" class="gesp-form-input gesp-form-select">
+              <option value="" disabled selected>Select your city</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Bangalore">Bangalore</option>
+              <option value="Pune">Pune</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Custom City Input (Shown when "Other" is selected) -->
+        <div id="meetOtherCityGroup" class="gesp-form-group gesp-meet-other-wrap" style="display: none;">
+          <label for="meetOtherCity" class="gesp-form-label">Enter Your City <span class="text-amber-500">*</span></label>
+          <div class="gesp-input-wrapper">
+            <svg class="gesp-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path></svg>
+            <input type="text" id="meetOtherCity" name="other_city" placeholder="Type your city name (e.g. Mumbai, Hyderabad)" class="gesp-form-input">
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="meetSubmitBtn" class="gesp-form-submit-btn gesp-meet-submit-btn">
+          <span>Reserve My Spot at GESP Meet</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </button>
+
+        <p class="gesp-form-privacy">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          Complimentary 1-on-1 family invite. We'll confirm venue &amp; timings on WhatsApp/Call.
+        </p>
+
+        <!-- Success State -->
+        <div id="gespMeetSuccess" class="gesp-form-success-box" style="display: none;">
+          <div class="gesp-success-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <h4 class="gesp-success-title">Spot Reserved!</h4>
+          <p class="gesp-success-desc">Thank you for registering for the GESP Meet. Our India advisor will share event details with you shortly.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
   <!-- Floating WhatsApp Quick Connect Button -->
   <a href="https://wa.me/919389942631?text=Hi%20GESP%20team%2C%20I%20would%20like%20to%20know%20more%20about%20U.S.%20boarding%20school%20admissions%20and%20athletic%20guidance." 
      target="_blank" 
@@ -1572,6 +1674,97 @@
         hqSection.classList.add('is-visible');
       }
     })();
+
+    /* GESP Meet Auto-Popup Functions */
+    function openGespMeetModal() {
+      var contactModal = document.getElementById('gespContactModal');
+      if (contactModal && contactModal.classList.contains('active')) return;
+      var modal = document.getElementById('gespMeetModal');
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeGespMeetModal() {
+      var modal = document.getElementById('gespMeetModal');
+      if (modal && modal.classList.contains('active')) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function handleMeetBackdropClick(e) {
+      if (e.target.id === 'gespMeetModal') {
+        closeGespMeetModal();
+      }
+    }
+
+    function toggleMeetOtherCity(val) {
+      var group = document.getElementById('meetOtherCityGroup');
+      var input = document.getElementById('meetOtherCity');
+      if (!group || !input) return;
+      if (val === 'Other') {
+        group.style.display = 'block';
+        input.required = true;
+        setTimeout(function() { input.focus(); }, 100);
+      } else {
+        group.style.display = 'none';
+        input.required = false;
+        input.value = '';
+      }
+    }
+
+    async function handleGespMeetSubmit(e) {
+      e.preventDefault();
+      var form = document.getElementById('gespMeetForm');
+      var btn = document.getElementById('meetSubmitBtn');
+      var successBox = document.getElementById('gespMeetSuccess');
+
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>Reserving your spot...</span>';
+      }
+
+      if (form && typeof submitGespLead === 'function') {
+        var rawData = new FormData(form);
+        var selectedCity = rawData.get('city_select') || '';
+        var finalCity = selectedCity === 'Other' ? (rawData.get('other_city') || 'Other') : selectedCity;
+
+        var leadData = new FormData();
+        leadData.set('role', 'GESP Meet Attendee');
+        leadData.append('help_topics', 'GESP Meet Registration');
+        leadData.set('name', rawData.get('name') || '');
+        leadData.set('email', '');
+        leadData.set('phone', rawData.get('phone') || '');
+        leadData.set('city', finalCity);
+        leadData.set('intake', 'GESP Meet');
+
+        await submitGespLead(leadData, 'GESP Meet Popup');
+      }
+
+      setTimeout(function() {
+        if (btn) btn.style.display = 'none';
+        if (successBox) successBox.style.display = 'block';
+
+        setTimeout(function() {
+          closeGespMeetModal();
+          if (form) form.reset();
+          toggleMeetOtherCity('');
+          if (btn) {
+            btn.disabled = false;
+            btn.style.display = 'inline-flex';
+            btn.innerHTML = '<span>Reserve My Spot at GESP Meet</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>';
+          }
+          if (successBox) successBox.style.display = 'none';
+        }, 3200);
+      }, 400);
+    }
+
+    // Auto-open GESP Meet popup shortly after website loads
+    window.addEventListener('DOMContentLoaded', function() {
+      setTimeout(openGespMeetModal, 900);
+    });
   </script>
 
 </body>

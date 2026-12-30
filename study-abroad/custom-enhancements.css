@@ -3907,3 +3907,194 @@ body {
     text-align: center;
   }
 }
+
+/* ==========================================================================
+   Auto-Opening GESP Meet Event Registration Popup
+   ========================================================================== */
+.gesp-meet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(6, 17, 42, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.gesp-meet-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.gesp-meet-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #FFFFFF;
+  border-radius: 26px;
+  border: 1px solid rgba(250, 185, 0, 0.35);
+  box-shadow:
+    0 32px 80px -16px rgba(4, 15, 40, 0.48),
+    0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+  transform: translateY(24px) scale(0.96);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gesp-meet-backdrop.active .gesp-meet-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.gesp-meet-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: all 0.2s ease;
+}
+
+.gesp-meet-close:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: rotate(90deg);
+}
+
+.gesp-meet-banner {
+  position: relative;
+  padding: 32px 30px 24px;
+  background: linear-gradient(135deg, #061432 0%, #0D2153 60%, #153175 100%);
+  color: #FFFFFF;
+  text-align: center;
+  overflow: hidden;
+}
+
+.gesp-meet-banner::before {
+  content: '';
+  position: absolute;
+  top: -70px;
+  right: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(250, 185, 0, 0.25) 0%, rgba(250, 185, 0, 0) 70%);
+  pointer-events: none;
+}
+
+.gesp-meet-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  background: rgba(250, 185, 0, 0.16);
+  border: 1px solid rgba(250, 185, 0, 0.45);
+  color: #FCD34D;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 14px;
+}
+
+.gesp-meet-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FAB900;
+  display: inline-block;
+  box-shadow: 0 0 0 0 rgba(250, 185, 0, 0.7);
+  animation: gespHqPulse 2s infinite;
+}
+
+.gesp-meet-title {
+  font-family: var(--font-display) !important;
+  font-size: 26px !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  line-height: 1.2 !important;
+  margin: 0 0 8px 0 !important;
+}
+
+.gesp-meet-title span {
+  background: var(--gesp-gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gesp-meet-sub {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(226, 232, 240, 0.88);
+  margin: 0 auto 16px;
+  max-width: 360px;
+}
+
+.gesp-meet-cities-strip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 12px;
+  font-weight: 600;
+  color: #F8FAFC;
+}
+
+.gesp-meet-cities-strip .dot {
+  color: #FAB900;
+}
+
+.gesp-meet-body {
+  padding: 26px 28px 26px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF7 100%);
+}
+
+.gesp-meet-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.gesp-meet-other-wrap {
+  animation: gespFadeIn 0.25s ease;
+}
+
+.gesp-meet-submit-btn {
+  margin-top: 4px;
+}
+
+@media (max-width: 480px) {
+  .gesp-meet-dialog {
+    border-radius: 22px;
+  }
+  .gesp-meet-banner {
+    padding: 28px 20px 20px;
+  }
+  .gesp-meet-title {
+    font-size: 23px !important;
+  }
+  .gesp-meet-body {
+    padding: 22px 20px 22px;
+  }
+}
