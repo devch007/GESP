@@ -4098,3 +4098,38 @@ body {
     padding: 22px 20px 22px;
   }
 }
+
+/* Footer Credit */
+.gesp-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+
+.footer-credit {
+  margin: 0;
+  font-size: 13px;
+  color: #64748B;
+}
+
+.footer-credit-link {
+  color: #0D2153;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(250, 185, 0, 0.55);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.footer-credit-link:hover {
+  color: #B47B00;
+  border-color: #FAB900;
+}
+
+@media (max-width: 640px) {
+  .gesp-footer-bottom {
+    justify-content: center;
+    text-align: center;
+  }
+}
